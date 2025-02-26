@@ -1,6 +1,6 @@
 [
  {
-   "repository": "android_external_libevdev",
+   "repository": "external_libevdev",
    "target_path": "external/libevdev"
  }
 ]
