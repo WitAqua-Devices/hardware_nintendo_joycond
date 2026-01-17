@@ -20,6 +20,7 @@
 #include <atomic>
 #include <memory>
 
+#include <android-base/properties.h>
 #include <libevdev/libevdev.h>
 #include <pthread.h>
 
@@ -40,6 +41,10 @@ class virt_mouse {
     std::atomic<bool> ready;
     std::atomic<float> axis_x;
     std::atomic<float> axis_y;
+    android::base::CachedProperty sense_x_prop;
+    android::base::CachedProperty sense_y_prop;
+    float sense_x;
+    float sense_y;
     pthread_t mouseThread;
 
     struct libevdev *virt_evdev;
